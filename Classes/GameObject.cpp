@@ -90,8 +90,8 @@ bool GameObject::init(const char *spriteName) {
     m_frame = spriteName;
     m_shouldSpawn = false;
 	// set to 0.1f for now since i just CANNOT figure out what these variables are, probably some inlined functions in CCSprite...
-	unk_0x1d4 = 1.0f; // 0x138
-	unk_0x1d8 = 1.0f; // 0x13c
+	unk_0x1d4 = getTextureRect().size.width; // fix, 0x138
+	unk_0x1d8 = getTextureRect().size.height; // fix, 0x13c
     m_scaleModX = 1.0f;
     m_scaleModY = 1.0f;
     m_startScaleX = 1.0f;
@@ -408,8 +408,11 @@ void GameObject::customSetup()
 		break;
 	}
 
-	// if (((uVar13 < 0xf) && ((1 << (uVar13 & 0xff) & 0x7002U) != 0)) || (m_objectKey == 8)) {
-	if (m_objectKey == 8) {
+	// decorations are never collided with
+	if ((int)m_type == 7 || (int)m_type == 8) // fix
+		m_isDisabled = true; // fix
+
+	if ((((unsigned int)m_type < 0xf) && ((1 << (unsigned int)m_type) & 0x7002U) != 0) || (m_objectKey == 8)) { // fix
 		unk_0x1d4 = 30.0f;
 		unk_0x1d8 = 30.0f;
 	}
@@ -448,7 +451,7 @@ CCRect GameObject::getObjectRect(float scaleModX, float scaleModY)
 CCRect GameObject::getObjectRect2(float scaleModX, float scaleModY)
 {
 	if (unk_0x218) {
-		unk_0x218 = true;
+		unk_0x218 = false; // fix
 		unk_0x208 = getObjectRect(scaleModX, scaleModY);
 	}
 	return unk_0x208;

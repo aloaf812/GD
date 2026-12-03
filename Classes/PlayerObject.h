@@ -146,6 +146,8 @@ public:
 
 	float unk_0x324; // 0x324
 	double m_yVelocity; // 0x328
+	double unk_0x330; // 0x330
+	double unk_0x338; // 0x338
 
 	GameObject* unk_0x340; // 0x340
 	CheckpointObject* m_checkpointArray; // 0x344
