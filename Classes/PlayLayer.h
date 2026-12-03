@@ -44,6 +44,7 @@ public:
 
 	void checkCollisions(float dt);
 	int sectionForPos(cocos2d::CCPoint point);
+	bool objectIntersectsCircle(GameObject* player, GameObject* obj);
 
 	/*
 	@param pressed If the button is pressed or not
@@ -126,6 +127,9 @@ public:
 	void tryStartRecord();
 
 	float unk_0x110; // 0x110
+	float unk_0x114; // 0x114
+	float unk_0x118; // 0x118
+	float unk_0x11c; // 0x11c
 	bool unk_0x120; // 0x120
     LevelSettingsObject* m_levelSettings; // 0x124
 	EndPortalObject* m_endObject; // 0x128
