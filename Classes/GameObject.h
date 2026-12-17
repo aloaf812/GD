@@ -1,4 +1,3 @@
-
 #ifndef __GeometryDash__GameObject__
 #define __GeometryDash__GameObject__
 
@@ -45,6 +44,7 @@ public:
     // virtual void setOpacity(unsigned char opacity);
     
     void disableObject();
+	void destroyObject();
     const char* getBallFrame(int idx);
     // void addColorSprite();
     void removeGlow();
