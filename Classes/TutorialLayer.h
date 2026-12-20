@@ -7,7 +7,7 @@
 
 class TutorialLayer : public FLAlertLayer {
 public:
-	static TutorialLayer* create();
+	CREATE_FUNC(TutorialLayer);
 	bool init();
 	void removeTutorialTexture();
 
