@@ -803,7 +803,7 @@ void PlayLayer::addToSection(GameObject* obj)
 
 void PlayLayer::removeObjectFromSection(GameObject* obj)
 {
-	m_sections->removeObject(m_sections->objectAtIndex(obj->getSectionIdx()), true);
+	((CCArray*)m_sections->objectAtIndex(obj->getSectionIdx()))->removeObject(obj, true); // fix
 }
 
 void PlayLayer::switchToFlyMode(GameObject* obj, bool param_1, bool param_2)
@@ -999,135 +999,184 @@ void PlayLayer::animateOutRollGroundFinished()
 
 void PlayLayer::checkCollisions(float dt)
 {
-	float playerScale = m_player->getPlayerScale();
-	if (playerScale != 1.0f)
-		playerScale = 1.0f - playerScale;
-
 	float balancer;
-	if (playerScale == 1.0f)
+	if (m_player->getPlayerScale() == 1.0f)
 		balancer = 0.0f;
 	else
-		balancer = (playerScale * 30.0f) * 0.5f;
+		balancer = ((1.0f - m_player->getPlayerScale()) * 30.0f) * 0.5f;
 
-	if (m_player->getPosition().y > (105.0f - balancer) || m_player->isFlying()) {
-		if (m_player->getPosition().y > (balancer + 1890.0f)) {
+	float groundY = 105.0f - balancer;
+
+	if (m_player->getPosition().y >= groundY || m_player->isFlying()) {
+		if (m_player->getPosition().y > balancer + 1888.0f) {
 			this->destroyPlayer();
 			return;
 		}
 	}
 	else {
 		if (m_player->getGravityFlipped()) {
-			if (m_player->isSafeFlip()) {
-				m_player->setPosition(ccp(m_player->getPosition().x, 105.0f - balancer));
-				m_player->hitGround(true);
+			if (!m_player->isSafeFlip()) {
+				this->destroyPlayer();
 				return;
 			}
-			this->destroyPlayer();
+			m_player->setPosition(ccp(m_player->getPosition().x, groundY));
+			m_player->hitGround(true);
+			m_player->setOnGround(false);
 			return;
 		}
 
-		if (!m_player->getIsJumping()) {
-			m_player->setPosition(ccp(m_player->getPosition().x, 105.0f - balancer));
-			m_player->hitGround(false);
+		bool isJumping = m_player->getIsJumping();
+		if (!isJumping) {
+			m_player->setPosition(ccp(m_player->getPosition().x, groundY));
+			m_player->hitGround(isJumping);
 		}
 	}
 
 	if (m_player->isFlying() || m_player->getRollMode()) {
-	}
-
-	// welcome to the worst switch statement i've had to write so far
-	int currentSection = this->sectionForPos(m_player->getPosition());
-	int idx;
-	GameObject* currentObject;
-	for (idx = currentSection - 1; idx <= currentSection + 1; idx = idx + 1) {
-		if ((-1 < idx) && (idx < m_sections->count()))
-		{
-			CCArray* this_00 = (CCArray *)m_sections->objectAtIndex(idx);
-			for (int objIdx = 0; objIdx < this_00->count(); objIdx = objIdx + 1
-				) {
-				currentObject = (GameObject *)this_00->objectAtIndex(objIdx);
-				if (currentObject->getIsSleeping())
-					return;
-
-				if (currentObject->getType() == Hazard) {
-					m_hazardsArray->addObject(currentObject);
-					goto LAB_0018ffd8;
-				}
-
-				if ((currentObject->getIsDisabled()) || (currentObject->getHasBeenActivated()))
-					return;
-
-				if (!(m_player->getObjectRect().intersectsRect(currentObject->getObjectRect())))
-
-				switch (currentObject->getType()) {
-				case InvertGravityPortal:
-					if (!m_player->getGravityFlipped()) {
-						// this->playGravityEffect(true);
-					}
-					m_player->setPortalP(currentObject->getPosition());
-					m_player->setPortalObject(currentObject);
-					// m_player->flipGravity(true, false);
-					break;
-				case NormalGravityPortal:
-					if (m_player->getGravityFlipped()) {
-						// this->playGravityEffect(false);
-					}
-					m_player->setPortalP(currentObject->getPosition());
-					m_player->setPortalObject(currentObject);
-					// m_player->flipGravity(false, false);
-					break;
-				case ShipPortal:
-					this->switchToFlyMode(currentObject, false, false);
-					break;
-				case CubePortal:
-					m_player->setPortalP(currentObject->getPosition());
-					m_player->setPortalObject(currentObject);
-					this->exitFlyMode();
-					this->exitBirdMode();
-					this->exitRollMode();
-					break;
-				default:
-					m_player->collidedWithObject(dt, currentObject);
-					return;
-					// skip some more
-				case YellowPad:
-				case GravityPad:
-					m_player->setPortalP(currentObject->getPosition());
-					currentObject->triggerActivated();
-					if (((currentObject->getType() == GravityPad) && !m_player->getFlyMode()) && !m_player->getBirdMode())
-						m_player->getRollMode();
-
-					m_player->setPortalObject(currentObject);
-					this->switchToFlyMode(currentObject, false, false);
-					// m_player->propellPlayer(fVar3);
-					// goto LAB_0018ffd8;
-					break;
-				}
+		float topY = (unk_0x11c - 15.0f) + balancer;
+		if (m_player->getPosition().y > topY) {
+			m_player->setPosition(ccp(m_player->getPosition().x, topY));
+			m_player->hitGround(!m_player->getGravityFlipped());
+		}
+		else {
+			float bottomY = (unk_0x118 + 15.0f) - balancer;
+			if (m_player->getPosition().y < bottomY) {
+				m_player->setPosition(ccp(m_player->getPosition().x, bottomY));
+				m_player->hitGround(m_player->getGravityFlipped());
 			}
 		}
 	}
 
-LAB_0018ffd8:
+	int currentSection = this->sectionForPos(m_player->getPosition());
+	for (int idx = currentSection - 1; idx <= currentSection + 1; idx++) {
+		if (idx < 0 || (unsigned int)idx >= m_sections->count())
+			continue;
 
-	unsigned int haIdx = 0;
-	while (true) {
-		if (m_hazardsArray->count() <= haIdx) {
-			m_hazardsArray->removeAllObjects();
-			return;
+		CCArray* section = (CCArray*)m_sections->objectAtIndex(idx);
+		for (unsigned int objIdx = 0; objIdx < section->count(); objIdx++) {
+			GameObject* currentObject = (GameObject*)section->objectAtIndex(objIdx);
+
+			if (currentObject->getIsSleeping())
+				continue;
+
+			if (currentObject->getType() == Hazard) {
+				m_hazardsArray->addObject(currentObject);
+				continue;
+			}
+
+			if (currentObject->getIsDisabled() || currentObject->getHasBeenActivated())
+				continue;
+
+			if (!m_player->getObjectRect().intersectsRect(currentObject->getObjectRect()))
+				continue;
+
+			if (currentObject->getRadius() > 0.0f && !this->objectIntersectsCircle(m_player, currentObject))
+				continue;
+
+			switch (currentObject->getType()) {
+			case InvertGravityPortal:
+				if (!m_player->getGravityFlipped()) {
+					// this->playGravityEffect(true);
+				}
+				m_player->setPortalP(currentObject->getPosition());
+				m_player->setPortalObject(currentObject);
+				m_player->flipGravity(true, false);
+				// currentObject->playShineEffect();
+				currentObject->triggerActivated();
+				break;
+			case NormalGravityPortal:
+				if (m_player->getGravityFlipped()) {
+					// this->playGravityEffect(false);
+				}
+				m_player->setPortalP(currentObject->getPosition());
+				m_player->setPortalObject(currentObject);
+				m_player->flipGravity(false, false);
+				// currentObject->playShineEffect();
+				currentObject->triggerActivated();
+				break;
+			case ShipPortal:
+				this->switchToFlyMode(currentObject, false, false);
+				// currentObject->playShineEffect();
+				currentObject->triggerActivated();
+				break;
+			case CubePortal:
+				m_player->setPortalP(currentObject->getPosition());
+				m_player->setPortalObject(currentObject);
+				this->exitFlyMode();
+				this->exitBirdMode();
+				this->exitRollMode();
+				// currentObject->playShineEffect();
+				currentObject->triggerActivated();
+				break;
+			case 9: // todo: pads, orbs, mirror / ball / size / ufo portals, touch triggers and coins
+			case 10:
+			case 11:
+			case 12:
+			case 13:
+			case 14:
+			case 15:
+			case 16:
+			case 17:
+			case 18:
+			case 19:
+			case 20:
+			case 21:
+			case 23:
+				break;
+			default:
+				m_player->collidedWithObject(dt, currentObject);
+				break;
+			}
 		}
-
-		currentObject = (GameObject*)m_hazardsArray->objectAtIndex(haIdx);
-		if ((m_player->getObjectRect().intersectsRect(currentObject->getObjectRect())) && (currentObject->getRadius() <= 0.0f)) // || (objectIntersectsCircle(m_player, currentObject)) && (!m_playbackMode))))
-			break;
-
-		haIdx = haIdx + 1;
 	}
-	this->destroyPlayer();
+
+	for (unsigned int haIdx = 0; haIdx < m_hazardsArray->count(); haIdx++) {
+		GameObject* hazard = (GameObject*)m_hazardsArray->objectAtIndex(haIdx);
+
+		if (!m_player->getObjectRect().intersectsRect(hazard->getObjectRect()))
+			continue;
+
+		if (hazard->getRadius() > 0.0f && !this->objectIntersectsCircle(m_player, hazard))
+			continue;
+
+		if (m_playbackMode)
+			continue;
+
+		this->destroyPlayer();
+		return;
+	}
+	m_hazardsArray->removeAllObjects();
 }
 
 int PlayLayer::sectionForPos(CCPoint point)
 {
-	return floorf(point.x);
+	return floorf(point.x / 100.0f); // fix
+}
+
+bool PlayLayer::objectIntersectsCircle(GameObject* player, GameObject* obj)
+{
+	CCRect playerRect = player->getObjectRect();
+	float radius = obj->getRadius();
+	CCPoint center = obj->getRealPosition();
+
+	float maxX = playerRect.getMaxX();
+	float minX = playerRect.getMinX();
+	float maxY = playerRect.getMaxY();
+	float minY = playerRect.getMinY();
+
+	if (playerRect.containsPoint(center))
+		return true;
+
+	if (fabsf(ccpDistance(ccp(maxX, maxY), center)) < radius)
+		return true;
+
+	if (fabsf(ccpDistance(ccp(maxX, minY), center)) < radius)
+		return true;
+
+	if (fabsf(ccpDistance(ccp(minX, minY), center)) < radius)
+		return true;
+
+	return fabsf(ccpDistance(ccp(minX, maxY), center)) < radius;
 }
 
 void PlayLayer::recordAction(bool pressed)

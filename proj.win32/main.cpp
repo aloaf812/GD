@@ -16,6 +16,6 @@ int APIENTRY _tWinMain(HINSTANCE hInstance,
     AppDelegate app;
     CCEGLView* eglView = CCEGLView::sharedOpenGLView();
     eglView->setViewName("Geometry Dash");
-    eglView->setFrameSize(1280, 720);
+    eglView->setFrameSize(960, 520);
     return CCApplication::sharedApplication()->run();
 }

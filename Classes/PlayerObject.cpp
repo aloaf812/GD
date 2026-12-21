@@ -836,34 +836,137 @@ void PlayerObject::collidedWithObject(float dt, GameObject* obj)
 	CCRect playerRect = this->getObjectRect();
 	CCRect objRect = obj->getObjectRect();
 
-	float objMaxY = objRect.getMaxY();
-	float objMinY = objRect.getMinY();
+	float offset;
+	if (!isFlying())
+		offset = flipMod() * 10.0f;
+	else
+		offset = flipMod() * 6.0f;
 
-	// currently used as a placeholder since this is a pretty big function
-	if (false) {
-		if (this->getObjectRect(0.3f, 0.3f).intersectsRect(obj->getObjectRect())) {
-			if ((true) && (isSafeFlip())) {
-				CCPoint moveToPos;
-				if (!m_gravityFlipped)
-					moveToPos = ccp(getPosition().x, getPosition().y - objMinY);
-				else
-					// moveToPos = ccp(getPosition().x, (float)((ulonglong)uVar11 >> 0x20));
-				this->setPosition(moveToPos);
-				this->hitGround(true);
-				m_onGround = false;
-			}
-			else {
-				if (obj->getType() == GameObjectType::unk22) {
-					// obj->destroyObject();
-				}
-				else {
-					if (!PLAY_LAYER->getPlaybackMode())
-						PLAY_LAYER->destroyPlayer();
-				}
-			}
-		}
+	float halfHeight = playerRect.size.height * 0.5f;
+
+	// player bottom / top (current and previous frame), shifted by the offset
+	double curBottom = (double)(getPosition().y - halfHeight * flipMod()) + (double)offset;
+	double prevBottom = (double)(m_lastUpdatePos.y - halfHeight * flipMod()) + (double)offset;
+	double curTop = (double)(getPosition().y - halfHeight * (float)(-flipMod())) - (double)offset;
+	double prevTop = (double)(m_lastUpdatePos.y - halfHeight * (float)(-flipMod())) - (double)offset;
+
+	double objMaxY = (double)objRect.getMaxY();
+	double objMinY = (double)objRect.getMinY();
+
+	bool hit = false;
+	bool flag = false;
+	double cur;
+	double prev;
+
+	bool checkTop = true;
+	if (m_gravityFlipped) {
+		hit = true;
+		if (!isFlying())
+			checkTop = false;
 	}
 
+	if (checkTop) {
+		if (m_gravityFlipped) {
+			cur = curTop;
+			prev = prevTop;
+		}
+		else {
+			cur = curBottom;
+			prev = prevBottom;
+		}
+
+		if (cur >= objMaxY || !(prev < objMaxY)) {
+			if (m_gravityFlipped && m_birdMode && obj->getType() == GameObjectType::unk22) {
+				if (objRect.intersectsRect(this->getObjectRect(0.3f, 0.3f))) {
+					// obj->destroyObject();
+				}
+			}
+			else if (m_yVelocity < 0.0) {
+				unk_0x330 = (double)(obj->getPosition().x - getPosition().x);
+				this->setPosition(ccp(getPosition().x, (float)(objMaxY + (double)(playerRect.size.height * 0.5f))));
+				// this->checkSnapJumpToObject(obj);
+
+				bool notFlipped = false;
+				if (m_gravityFlipped)
+					notFlipped = isFlying();
+				this->hitGround(notFlipped);
+				this->touchedObject(obj);
+			}
+			hit = false;
+		}
+		else {
+			hit = true;
+		}
+
+		if (cur <= objMinY)
+			flag = true;
+		else
+			flag = !(prev > objMinY);
+	}
+
+	if (m_gravityFlipped || isFlying()) {
+		if (!hit)
+			return;
+
+		flag = m_gravityFlipped;
+		if (m_gravityFlipped) {
+			cur = curBottom;
+			prev = prevBottom;
+		}
+		else {
+			cur = curTop;
+			prev = prevTop;
+		}
+
+		if (!(cur > objMinY && prev > objMinY)) {
+			if (!flag && m_birdMode && obj->getType() == GameObjectType::unk22) {
+				if (objRect.intersectsRect(this->getObjectRect(0.3f, 0.3f))) {
+					// obj->destroyObject();
+				}
+			}
+			else if (m_yVelocity > 0.0) {
+				this->setPosition(ccp(getPosition().x, (float)(objMinY - (double)(playerRect.size.height * 0.5f))));
+				// this->checkSnapJumpToObject(obj);
+
+				bool notFlipped = false;
+				if (!m_gravityFlipped)
+					notFlipped = isFlying();
+				this->hitGround(notFlipped);
+				this->touchedObject(obj);
+			}
+			hit = false;
+		}
+
+		if (cur < objMaxY)
+			flag = !(prev < objMaxY);
+		else
+			flag = true;
+	}
+
+	if (!hit)
+		return;
+
+	if (!this->getObjectRect(0.3f, 0.3f).intersectsRect(objRect))
+		return;
+
+	if (flag && isSafeFlip()) {
+		if (!m_gravityFlipped)
+			this->setPosition(ccp(getPosition().x, (float)(objMinY - (double)(playerRect.size.height * 0.5f))));
+		else
+			this->setPosition(ccp(getPosition().x, (float)(objMaxY + (double)(playerRect.size.height * 0.5f))));
+
+		this->hitGround(true);
+		m_onGround = false;
+		return;
+	}
+
+	if (obj->getType() == GameObjectType::unk22) {
+		// obj->destroyObject();
+		return;
+	}
+
+	if (!PLAY_LAYER->getPlaybackMode())
+		PLAY_LAYER->destroyPlayer();
 }
 
 // the saxophones are getting louder.
