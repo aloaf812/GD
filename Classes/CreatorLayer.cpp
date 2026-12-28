@@ -35,44 +35,60 @@ CCScene* CreatorLayer::scene()
 
 void CreatorLayer::onBack(CCObject* sender)
 {
-    CCDirector* pDirector = CCDirector::sharedDirector();
-    CCScene* scene = MenuLayer::scene();
-    CCTransitionFade* fade = CCTransitionFade::create(0.5f, scene);
-    pDirector->replaceScene(fade);
+	this->setKeypadEnabled(false);
+	CCTransitionFade* fade = CCTransitionFade::create(0.5f, MenuLayer::scene());
+	CCDirector::sharedDirector()->replaceScene(fade);
 }
 
 void CreatorLayer::onMyLevels(CCObject* sender)
 {
+	this->setKeypadEnabled(false);
 	CCScene* scene = LevelBrowserLayer::scene(GJSearchObject::create(SearchType::MyLevels));
 	CCTransitionFade* fade = CCTransitionFade::create(0.5f, scene);
 	CCDirector::sharedDirector()->replaceScene(fade);
 }
 
-void CreatorLayer::onSearch(CCObject* sender)
-{
-    GameLevelManager* GLM = GameLevelManager::sharedState();
-    GLM->downloadLevel(108);
-    /*CCDirector* pDirector = CCDirector::sharedDirector();
-    CCScene* scene = LevelInfoLayer::scene();
-    CCTransitionFade* fade = CCTransitionFade::create(0.5f, scene);
-    pDirector->replaceScene(fade);*/
-}
-
-void CreatorLayer::onLeaderboards(cocos2d::CCObject *sender)
-{
-    GameLevelManager* GLM = GameLevelManager::sharedState();
-    GLM->getLeaderboardScores("leaderboards_top");
-}
-
-void CreatorLayer::onFeaturedLevels(cocos2d::CCObject *sender)
+void CreatorLayer::onOnlineLevels(CCObject* sender)
 {
 	this->setKeypadEnabled(false);
-	CCDirector* pDirector = CCDirector::sharedDirector();
+    /*CCScene* scene = LevelSearchLayer::scene();
+    CCTransitionFade* fade = CCTransitionFade::create(0.5f, scene);
+	CCDirector::sharedDirector()->replaceScene(fade);*/
+}
+
+void CreatorLayer::onLeaderboards(CCObject* sender)
+{
+	this->setKeypadEnabled(false);
+	// GameLevelManager::sharedState()->getLastLeaderboard();
+	/*CCScene* scene = LeaderboardsLayer::scene();
+	CCTransitionFade* fade = CCTransitionFade::create(0.5f, scene);
+	CCDirector::sharedDirector()->replaceScene(fade);*/
+}
+
+void CreatorLayer::onFeaturedLevels(CCObject* sender)
+{
+	this->setKeypadEnabled(false);
 	CCScene* scene = LevelBrowserLayer::scene(GJSearchObject::create(SearchType::Featured));
 	CCTransitionFade* fade = CCTransitionFade::create(0.5f, scene);
-	pDirector->replaceScene(fade);
+	CCDirector::sharedDirector()->replaceScene(fade);
 	GameManager::sharedState()->setLastScene(LastGameScene::SearchScene);
+}
 
+void CreatorLayer::onMapPacks(CCObject* sender)
+{
+	this->setKeypadEnabled(false);
+	CCScene* scene = LevelBrowserLayer::scene(GJSearchObject::create(SearchType::MapPacks));
+	CCTransitionFade* fade = CCTransitionFade::create(0.5f, scene);
+	CCDirector::sharedDirector()->replaceScene(fade);
+	GameManager::sharedState()->setLastScene(LastGameScene::SearchScene);
+}
+
+void CreatorLayer::onSavedLevels(CCObject* sender)
+{
+	this->setKeypadEnabled(false);
+	CCScene* scene = LevelBrowserLayer::scene(GJSearchObject::create(SearchType::SavedLevels));
+	CCTransitionFade* fade = CCTransitionFade::create(0.5f, scene);
+	CCDirector::sharedDirector()->replaceScene(fade);
 }
 
 bool CreatorLayer::init()
@@ -135,7 +151,7 @@ bool CreatorLayer::init()
     createExtra->setPosition(m_backgroundSprite->getPosition() + CCPoint(-110.0f, 55.0f));
     
     CCSprite* savedBtn = CCSprite::createWithSpriteFrameName("GJ_savedBtn_001.png");
-    CCMenuItemSpriteExtra* savedExtra = CCMenuItemSpriteExtra::create(savedBtn, NULL, this, menu_selector(CreatorLayer::onBack));
+	CCMenuItemSpriteExtra* savedExtra = CCMenuItemSpriteExtra::create(savedBtn, NULL, this, menu_selector(CreatorLayer::onSavedLevels));
     creatorMenu->addChild(savedExtra);
     savedExtra->setPosition(m_backgroundSprite->getPosition() + CCPoint(0.0f, 55.0f));
     
@@ -150,12 +166,12 @@ bool CreatorLayer::init()
     featuredExtra->setPosition(m_backgroundSprite->getPosition() + CCPoint(-110.0f, -55.0f));
     
     CCSprite* mapPacksBtn = CCSprite::createWithSpriteFrameName("GJ_mapPacksBtn_001.png");
-    CCMenuItemSpriteExtra* mapPacksExtra = CCMenuItemSpriteExtra::create(mapPacksBtn, NULL, this, menu_selector(CreatorLayer::onBack));
+	CCMenuItemSpriteExtra* mapPacksExtra = CCMenuItemSpriteExtra::create(mapPacksBtn, NULL, this, menu_selector(CreatorLayer::onMapPacks));
     creatorMenu->addChild(mapPacksExtra);
     mapPacksExtra->setPosition(m_backgroundSprite->getPosition() + CCPoint(0.0f, -55.0f));
     
     CCSprite* searchBtn = CCSprite::createWithSpriteFrameName("GJ_searchBtn_001.png");
-    CCMenuItemSpriteExtra* searchExtra = CCMenuItemSpriteExtra::create(searchBtn, NULL, this, menu_selector(CreatorLayer::onSearch));
+    CCMenuItemSpriteExtra* searchExtra = CCMenuItemSpriteExtra::create(searchBtn, NULL, this, menu_selector(CreatorLayer::onOnlineLevels));
     creatorMenu->addChild(searchExtra);
     searchExtra->setPosition(m_backgroundSprite->getPosition() + CCPoint(110.0f, -55.0f));
     

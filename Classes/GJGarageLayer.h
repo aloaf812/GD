@@ -27,6 +27,11 @@ public:
 
 	void selectPage(IconType type);
 
+	virtual void updateRate();
+
+	void playRainbowEffect();
+	void playShadowEffect();
+
 	SimplePlayer* m_playerObject; // 0x118
 
 	cocos2d::CCSprite* unk_0x120; // 0x120

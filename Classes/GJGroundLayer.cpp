@@ -98,7 +98,6 @@ void GJGroundLayer::fadeOutGround(float duration)
 
 }
 
-
 void GJGroundLayer::draw()
 {
 

@@ -7,6 +7,7 @@
 // https://github.com/geode-sdk/bindings/blob/main/bindings/include/Geode/Enums.hpp#L10
 enum class SearchType {
 	Featured = 6,
+	MapPacks = 9,
 	MyLevels = 98,
 	SavedLevels = 99
 };

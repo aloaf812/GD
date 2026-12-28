@@ -1,0 +1,427 @@
+{
+  "build_base": false,
+  "build_target": false,
+  "units": [
+    {
+      "name": "main/cocos2d/CCDirector",
+      "target_path": "proj.android/obj/target/cocos2d/CCDirector.o",
+      "base_path": "proj.android/obj/local/x86/objs/cocos2dx_static/CCDirector.o",
+      "metadata": {}
+    },
+    {
+      "name": "main/cocos2d/DS_Dictionary",
+      "target_path": "proj.android/obj/target/cocos2d/DS_Dictionary.o",
+      "base_path": "proj.android/obj/local/x86/objs/cocos2dx_static/robtop/xml/DS_Dictionary.o",
+      "metadata": {},
+      "symbol_mappings": {
+        "DS_Dictionary::cleanStringWhiteSpace": "_ZN13DS_Dictionary21cleanStringWhiteSpaceERKSs",
+        "DS_Dictionary::getDictForKey": "_ZN13DS_Dictionary13getDictForKeyEPKc",
+        "DS_Dictionary::saveRootSubDictToFile": "_ZN13DS_Dictionary21saveRootSubDictToFileEPKc",
+        "DS_Dictionary::split": "_ZN13DS_Dictionary5splitERKSsPKcRSt6vectorISsSaISsEE"
+      }
+    },
+    {
+      "name": "main/GD/AppDelegate",
+      "target_path": "proj.android/obj/target/GD/AppDelegate.o",
+      "base_path": "proj.android/obj/local/x86/objs/cocos2dcpp_shared/__/__/Classes/AppDelegate.o",
+      "metadata": {},
+      "symbol_mappings": {
+        "AppDelegate::applicationDidEnterBackground": "_ZN11AppDelegate29applicationDidEnterBackgroundEv",
+        "AppDelegate::applicationDidFinishLaunching": "_ZN11AppDelegate29applicationDidFinishLaunchingEv",
+        "AppDelegate::applicationWillEnterForeground": "_ZN11AppDelegate30applicationWillEnterForegroundEv",
+        "AppDelegate::applicationWillResignActive": "_ZN11AppDelegate27applicationWillResignActiveEv",
+        "AppDelegate::checkSound": "_ZN11AppDelegate10checkSoundEv",
+        "AppDelegate::get": "_ZN11AppDelegate3getEv",
+        "AppDelegate::getIsIOS": "_ZNK11AppDelegate8getIsIOSEv",
+        "AppDelegate::getLoadingFinished": "_ZNK11AppDelegate18getLoadingFinishedEv",
+        "AppDelegate::getManagersLoaded": "_ZNK11AppDelegate17getManagersLoadedEv",
+        "AppDelegate::getPaused": "_ZNK11AppDelegate9getPausedEv",
+        "AppDelegate::getScenePointer": "_ZNK11AppDelegate15getScenePointerEv",
+        "AppDelegate::hideLoadingCircle": "_ZN11AppDelegate17hideLoadingCircleEv",
+        "AppDelegate::loadingIsFinished": "_ZN11AppDelegate17loadingIsFinishedEv",
+        "AppDelegate::musicTest": "_ZN11AppDelegate9musicTestEv",
+        "AppDelegate::pauseGame": "_ZN11AppDelegate9pauseGameEv",
+        "AppDelegate::resumeSound": "_ZN11AppDelegate11resumeSoundEv",
+        "AppDelegate::setIdleTimerDisabled": "_ZN11AppDelegate20setIdleTimerDisabledEb",
+        "AppDelegate::setManagersLoaded": "_ZN11AppDelegate17setManagersLoadedEb",
+        "AppDelegate::setPaused": "_ZN11AppDelegate9setPausedEb",
+        "AppDelegate::setScenePointer": "_ZN11AppDelegate15setScenePointerEPN7cocos2d6CCNodeE",
+        "AppDelegate::showLoadingCircle": "_ZN11AppDelegate17showLoadingCircleEbbb",
+        "AppDelegate::trySaveGame": "_ZN11AppDelegate11trySaveGameEv",
+        "AppDelegate::willSwitchToScene": "_ZN11AppDelegate17willSwitchToSceneEPN7cocos2d7CCSceneE"
+      }
+    },
+    {
+      "name": "main/GD/BoomScrollLayer",
+      "target_path": "proj.android/obj/target/GD/BoomScrollLayer.o",
+      "base_path": "proj.android/obj/local/x86/objs/cocos2dcpp_shared/__/__/Classes/BoomScrollLayer.o",
+      "metadata": {},
+      "symbol_mappings": {
+        "BoomScrollLayer::addPage": "_ZN15BoomScrollLayer7addPageEPN7cocos2d7CCLayerEi",
+        "BoomScrollLayer::getPage": "_ZN15BoomScrollLayer7getPageEi",
+        "BoomScrollLayer::getRelativePageForNum": "_ZN15BoomScrollLayer21getRelativePageForNumEi",
+        "BoomScrollLayer::init": "_ZN15BoomScrollLayer4initEPN7cocos2d7CCArrayEib",
+        "BoomScrollLayer::instantMoveToPage": "_ZN15BoomScrollLayer17instantMoveToPageEi",
+        "BoomScrollLayer::moveToPage": "_ZN15BoomScrollLayer10moveToPageEi",
+        "BoomScrollLayer::moveToPageEnded": "_ZN15BoomScrollLayer15moveToPageEndedEv",
+        "BoomScrollLayer::pageNumberForPosition": "_ZN15BoomScrollLayer21pageNumberForPositionEN7cocos2d7CCPointE",
+        "BoomScrollLayer::positionForPageWithNumber": "_ZN15BoomScrollLayer25positionForPageWithNumberEi",
+        "BoomScrollLayer::quickUpdate": "_ZN15BoomScrollLayer11quickUpdateEv",
+        "BoomScrollLayer::repositionPagesLooped": "_ZN15BoomScrollLayer21repositionPagesLoopedEv",
+        "BoomScrollLayer::updateDots": "_ZN15BoomScrollLayer10updateDotsEf",
+        "BoomScrollLayer::updatePages": "_ZN15BoomScrollLayer11updatePagesEv"
+      }
+    },
+    {
+      "name": "main/GD/CCMenuItemToggler",
+      "target_path": "proj.android/obj/target/GD/CCMenuItemToggler.o",
+      "base_path": "proj.android/obj/local/x86/objs/cocos2dcpp_shared/__/__/Classes/RT_COCOS/CCMenuItemToggler.o",
+      "metadata": {},
+      "symbol_mappings": {
+        "CCMenuItemToggler::activate": "_ZN17CCMenuItemToggler8activateEv",
+        "CCMenuItemToggler::activeItem": "_ZN17CCMenuItemToggler10activeItemEv",
+        "CCMenuItemToggler::create": "_ZN17CCMenuItemToggler6createEPN7cocos2d6CCNodeES2_PNS0_8CCObjectEMS3_FvS4_E",
+        "CCMenuItemToggler::getDontToggle": "_ZNK17CCMenuItemToggler13getDontToggleEv",
+        "CCMenuItemToggler::getIsActive": "_ZNK17CCMenuItemToggler11getIsActiveEv",
+        "CCMenuItemToggler::getNormalButton": "_ZNK17CCMenuItemToggler15getNormalButtonEv",
+        "CCMenuItemToggler::getSelectedButton": "_ZNK17CCMenuItemToggler17getSelectedButtonEv",
+        "CCMenuItemToggler::init": "_ZN17CCMenuItemToggler4initEPN7cocos2d6CCNodeES2_PNS0_8CCObjectEMS3_FvS4_E",
+        "CCMenuItemToggler::normalTouch": "_ZN17CCMenuItemToggler11normalTouchEPN7cocos2d8CCObjectE",
+        "CCMenuItemToggler::selected": "_ZN17CCMenuItemToggler8selectedEv",
+        "CCMenuItemToggler::selectedTouch": "_ZN17CCMenuItemToggler13selectedTouchEPN7cocos2d8CCObjectE",
+        "CCMenuItemToggler::setDontToggle": "_ZN17CCMenuItemToggler13setDontToggleEb",
+        "CCMenuItemToggler::setEnabled": "_ZN17CCMenuItemToggler10setEnabledEb",
+        "CCMenuItemToggler::setSizeMult": "_ZN17CCMenuItemToggler11setSizeMultEf",
+        "CCMenuItemToggler::toggle": "_ZN17CCMenuItemToggler6toggleEb",
+        "CCMenuItemToggler::unselected": "_ZN17CCMenuItemToggler10unselectedEv"
+      }
+    },
+    {
+      "name": "main/GD/ButtonSprite",
+      "target_path": "proj.android/obj/target/GD/ButtonSprite.o",
+      "base_path": "proj.android/obj/local/x86/objs/cocos2dcpp_shared/__/__/Classes/ButtonSprite.o",
+      "metadata": {},
+      "symbol_mappings": {
+        "ButtonSprite::init": "_ZN12ButtonSprite4initEPKciifbS1_S1_f",
+        "ButtonSprite::setColor": "_ZN12ButtonSprite8setColorEN7cocos2d10_ccColor3BE",
+        "ButtonSprite::setString": "_ZN12ButtonSprite9setStringEPKc",
+        "ButtonSprite::updateBGImage": "_ZN12ButtonSprite13updateBGImageEPKc",
+        "ButtonSprite::updateSpriteBGSize": "_ZN12ButtonSprite18updateSpriteBGSizeEv"
+      }
+    },
+    {
+      "name": "main/GD/CreatorLayer",
+      "target_path": "proj.android/obj/target/GD/CreatorLayer.o",
+      "base_path": "proj.android/obj/local/x86/objs/cocos2dcpp_shared/__/__/Classes/CreatorLayer.o",
+      "metadata": {}
+    },
+    {
+      "name": "main/GD/EditorUI",
+      "target_path": "proj.android/obj/target/GD/EditorUI.o",
+      "base_path": "proj.android/obj/local/x86/objs/cocos2dcpp_shared/__/__/Classes/EditorUI.o",
+      "metadata": {},
+      "symbol_mappings": {
+        "EditorUI::toggleSwipe": "_ZN8EditorUI11toggleSwipeEPN7cocos2d8CCObjectE"
+      }
+    },
+    {
+      "name": "main/GD/LoadingLayer",
+      "target_path": "proj.android/obj/target/GD/LoadingLayer.o",
+      "base_path": "proj.android/obj/local/x86/objs/cocos2dcpp_shared/__/__/Classes/LoadingLayer.o",
+      "metadata": {},
+      "symbol_mappings": {
+        "LoadingLayer::getLoadingString": "_ZN12LoadingLayer16getLoadingStringEv",
+        "LoadingLayer::loadingFinished": "_ZN12LoadingLayer15loadingFinishedEv",
+        "LoadingLayer::updateProgress": "_ZN12LoadingLayer14updateProgressEi"
+      }
+    },
+    {
+      "name": "main/GD/GameObject",
+      "target_path": "proj.android/obj/target/GD/GameObject.o",
+      "base_path": "proj.android/obj/local/x86/objs/cocos2dcpp_shared/__/__/Classes/GameObject.o",
+      "metadata": {},
+      "symbol_mappings": {
+        "GameObject::create": "_ZN10GameObject6createEPKc",
+        "GameObject::getHasColor": "_ZNK10GameObject11getHasColorEv",
+        "GameObject::getObjectRect": "_ZN10GameObject13getObjectRectEff",
+        "GameObject::getObjectRect2": "_ZN10GameObject14getObjectRect2Eff",
+        "GameObject::getRealPosition": "_ZN10GameObject15getRealPositionEv",
+        "GameObject::init": "_ZN10GameObject4initEPKc",
+        "GameObject::setStartPos": "_ZN10GameObject11setStartPosEN7cocos2d7CCPointE"
+      }
+    },
+    {
+      "name": "main/GD/GameManager",
+      "target_path": "proj.android/obj/target/GD/GameManager.o",
+      "base_path": "proj.android/obj/local/x86/objs/cocos2dcpp_shared/__/__/Classes/GameManager.o",
+      "metadata": {},
+      "symbol_mappings": {
+        "GameManager::applicationWillEnterForeground": "_ZN11GameManager30applicationWillEnterForegroundEv",
+        "GameManager::dataLoaded": "_ZN11GameManager10dataLoadedEP13DS_Dictionary",
+        "GameManager::encodeDataTo": "_ZN11GameManager12encodeDataToEP13DS_Dictionary",
+        "GameManager::firstLoad": "_ZN11GameManager9firstLoadEv",
+        "GameManager::followTwitter": "_ZN11GameManager13followTwitterEv",
+        "GameManager::getEditMode": "_ZNK11GameManager11getEditModeEv",
+        "GameManager::getLastScene": "_ZNK11GameManager12getLastSceneEv",
+        "GameManager::getWasHigh": "_ZNK11GameManager10getWasHighEv",
+        "GameManager::init": "_ZN11GameManager4initEv",
+        "GameManager::likeFacebook": "_ZN11GameManager12likeFacebookEv",
+        "GameManager::rateGame": "_ZN11GameManager8rateGameEv",
+        "GameManager::returnToLastScene": "_ZN11GameManager17returnToLastSceneEP11GJGameLevel",
+        "GameManager::toggleFX": "_ZN11GameManager8toggleFXEv",
+        "GameManager::toggleMusic": "_ZN11GameManager11toggleMusicEv"
+      }
+    },
+    {
+      "name": "main/GD/GameLevelManager",
+      "target_path": "proj.android/obj/target/GD/GameLevelManager.o",
+      "base_path": "proj.android/obj/local/x86/objs/cocos2dcpp_shared/__/__/Classes/GameLevelManager.o",
+      "metadata": {},
+      "symbol_mappings": {
+        "GameLevelManager::addDLToActive": "_ZN16GameLevelManager13addDLToActiveEPKc",
+        "GameLevelManager::dataLoaded": "_ZN16GameLevelManager10dataLoadedEP13DS_Dictionary",
+        "GameLevelManager::downloadLevel": "_ZN16GameLevelManager13downloadLevelEi",
+        "GameLevelManager::hasDownloadedLevel": "_ZN16GameLevelManager18hasDownloadedLevelEi",
+        "GameLevelManager::init": "_ZN16GameLevelManager4initEv",
+        "GameLevelManager::isDLActive": "_ZN16GameLevelManager10isDLActiveEPKc",
+        "GameLevelManager::onDownloadLevelCompleted": "_ZN16GameLevelManager23onDownloadLevelCompleteEPN7cocos2d9extension12CCHttpClientEPNS1_14CCHttpResponseE"
+      }
+    },
+    {
+      "name": "main/GD/GJDropDownLayer",
+      "target_path": "proj.android/obj/target/GD/GJDropDownLayer.o",
+      "base_path": "proj.android/obj/local/x86/objs/cocos2dcpp_shared/__/__/Classes/GJDropDownLayer.o",
+      "metadata": {},
+      "symbol_mappings": {
+        "GJDropDownLayer::enterLayer": "_ZN15GJDropDownLayer10enterLayerEv",
+        "GJDropDownLayer::exitLayer": "_ZN15GJDropDownLayer9exitLayerEPN7cocos2d8CCObjectE",
+        "GJDropDownLayer::hideLayer": "_ZN15GJDropDownLayer9hideLayerEb",
+        "GJDropDownLayer::init": "_ZN15GJDropDownLayer4initEPKcf",
+        "GJDropDownLayer::registerWithTouchDispatcher": "_ZN15GJDropDownLayer27registerWithTouchDispatcherEv",
+        "GJDropDownLayer::showLayer": "_ZN15GJDropDownLayer9showLayerEb"
+      }
+    },
+    {
+      "name": "main/GD/GJGarageLayer",
+      "target_path": "proj.android/obj/target/GD/GJGarageLayer.o",
+      "base_path": "proj.android/obj/local/x86/objs/cocos2dcpp_shared/__/__/Classes/GJGarageLayer.o",
+      "metadata": {},
+      "symbol_mappings": {
+        "GJGarageLayer::init": "_ZN13GJGarageLayer4initEv",
+        "GJGarageLayer::onSelectTab": "_ZN13GJGarageLayer11onSelectTabEPN7cocos2d8CCObjectE",
+        "GJGarageLayer::setupIconSelect": "_ZN13GJGarageLayer15setupIconSelectEv"
+      }
+    },
+    {
+      "name": "main/GD/GJListLayer",
+      "target_path": "proj.android/obj/target/GD/GJListLayer.o",
+      "base_path": "proj.android/obj/local/x86/objs/cocos2dcpp_shared/__/__/Classes/GJListLayer.o",
+      "metadata": {},
+      "symbol_mappings": {
+        "GJListLayer::init": "_ZN11GJListLayer4initEP12BoomListViewPKcN7cocos2d10_ccColor4BEff"
+      }
+    },
+    {
+      "name": "main/GD/GJGameLevel",
+      "target_path": "proj.android/obj/target/GD/GJGameLevel.o",
+      "base_path": "proj.android/obj/local/x86/objs/cocos2dcpp_shared/__/__/Classes/GJGameLevel.o",
+      "metadata": {},
+      "symbol_mappings": {
+        "GJGameLevel::init": "_ZN11GJGameLevel4initEv"
+      }
+    },
+    {
+      "name": "main/GD/GJGroundLayer",
+      "target_path": "proj.android/obj/target/GD/GJGroundLayer.o",
+      "base_path": "proj.android/obj/local/x86/objs/cocos2dcpp_shared/__/__/Classes/GJGroundLayer.o",
+      "metadata": {},
+      "symbol_mappings": {
+        "GJGroundLayer::create": "_ZN13GJGroundLayer6createEi",
+        "GJGroundLayer::deactivateGround": "_ZN13GJGroundLayer16deactivateGroundEv",
+        "GJGroundLayer::init": "_ZN13GJGroundLayer4initEi"
+      }
+    },
+    {
+      "name": "main/GD/LevelSelectLayer",
+      "target_path": "proj.android/obj/target/GD/LevelSelectLayer.o",
+      "base_path": "proj.android/obj/local/x86/objs/cocos2dcpp_shared/__/__/Classes/LevelSelectLayer.o",
+      "metadata": {},
+      "symbol_mappings": {
+        "LevelSelectLayer::init": "_ZN16LevelSelectLayer4initEi",
+        "LevelSelectLayer::onNext": "_ZN16LevelSelectLayer6onNextEPN7cocos2d8CCObjectE",
+        "LevelSelectLayer::onPrev": "_ZN16LevelSelectLayer6onPrevEPN7cocos2d8CCObjectE"
+      }
+    },
+    {
+      "name": "main/GD/LevelPage",
+      "target_path": "proj.android/obj/target/GD/LevelPage.o",
+      "base_path": "proj.android/obj/local/x86/objs/cocos2dcpp_shared/__/__/Classes/LevelPage.o",
+      "metadata": {},
+      "symbol_mappings": {
+        "LevelPage::init": "_ZN9LevelPage4initEP11GJGameLevel"
+      }
+    },
+    {
+      "name": "main/GD/MenuLayer",
+      "target_path": "proj.android/obj/target/GD/MenuLayer.o",
+      "base_path": "proj.android/obj/local/x86/objs/cocos2dcpp_shared/__/__/Classes/MenuLayer.o",
+      "metadata": {},
+      "symbol_mappings": {
+        "MenuLayer::endGame": "_ZN9MenuLayer7endGameEv",
+        "MenuLayer::init": "_ZN9MenuLayer4initEv",
+        "MenuLayer::onAchievements": "_ZN9MenuLayer14onAchievementsEPN7cocos2d8CCObjectE",
+        "MenuLayer::onFacebook": "_ZN9MenuLayer10onFacebookEPN7cocos2d8CCObjectE",
+        "MenuLayer::onMoreGames": "_ZN9MenuLayer11onMoreGamesEPN7cocos2d8CCObjectE",
+        "MenuLayer::onOptions": "_ZN9MenuLayer9onOptionsEPN7cocos2d8CCObjectE",
+        "MenuLayer::onRobTop": "_ZN9MenuLayer8onRobTopEPN7cocos2d8CCObjectE",
+        "MenuLayer::onStats": "_ZN9MenuLayer7onStatsEPN7cocos2d8CCObjectE",
+        "MenuLayer::onTwitter": "_ZN9MenuLayer9onTwitterEPN7cocos2d8CCObjectE",
+        "MenuLayer::syncPlatformAchievements": "_ZN9MenuLayer24syncPlatformAchievementsEf"
+      }
+    },
+    {
+      "name": "main/GD/MenuGameLayer",
+      "target_path": "proj.android/obj/target/GD/MenuGameLayer.o",
+      "base_path": "proj.android/obj/local/x86/objs/cocos2dcpp_shared/__/__/Classes/MenuGameLayer.o",
+      "metadata": {},
+      "symbol_mappings": {
+        "MenuGameLayer::create": "_ZN13MenuGameLayer6createEv",
+        "MenuGameLayer::init": "_ZN13MenuGameLayer4initEv",
+        "MenuGameLayer::tryJump": "_ZN13MenuGameLayer7tryJumpEf",
+        "MenuGameLayer::update": "_ZN13MenuGameLayer6updateEf"
+      }
+    },
+    {
+      "name": "main/GD/OptionsLayer",
+      "target_path": "proj.android/obj/target/GD/OptionsLayer.o",
+      "base_path": "proj.android/obj/local/x86/objs/cocos2dcpp_shared/__/__/Classes/OptionsLayer.o",
+      "metadata": {},
+      "symbol_mappings": {
+        "OptionsLayer::customSetup": "_ZN12OptionsLayer11customSetupEv"
+      }
+    },
+    {
+      "name": "main/GD/PlayerObject",
+      "target_path": "proj.android/obj/target/GD/PlayerObject.o",
+      "base_path": "proj.android/obj/local/x86/objs/cocos2dcpp_shared/__/__/Classes/PlayerObject.o",
+      "metadata": {},
+      "symbol_mappings": {
+        "PlayerObject::activateStreak": "_ZN12PlayerObject14activateStreakEv",
+        "PlayerObject::collidedWithObject": "_ZN12PlayerObject18collidedWithObjectEfP10GameObject",
+        "PlayerObject::create": "_ZN12PlayerObject6createEiiPN7cocos2d7CCLayerE",
+        "PlayerObject::deactivateParticle": "_ZN12PlayerObject18deactivateParticleEv",
+        "PlayerObject::flipMod": "_ZN12PlayerObject7flipModEv",
+        "PlayerObject::hitGround": "_ZN12PlayerObject9hitGroundEb",
+        "PlayerObject::incrementJumps": "_ZN12PlayerObject14incrementJumpsEv",
+        "PlayerObject::init": "_ZN12PlayerObject4initEiiPN7cocos2d7CCLayerE",
+        "PlayerObject::isFlying": "_ZN12PlayerObject8isFlyingEv",
+        "PlayerObject::lockPlayer": "_ZN12PlayerObject10lockPlayerEv",
+        "PlayerObject::logValues": "_ZN12PlayerObject9logValuesEv",
+        "PlayerObject::playBurstEffect": "_ZN12PlayerObject15playBurstEffectEv",
+        "PlayerObject::playerDestroyed": "_ZN12PlayerObject15playerDestroyedEv",
+        "PlayerObject::playerIsFalling": "_ZN12PlayerObject15playerIsFallingEv",
+        "PlayerObject::pushButton": "_ZN12PlayerObject10pushButtonE12PlayerButton",
+        "PlayerObject::releaseButton": "_ZN12PlayerObject13releaseButtonE12PlayerButton",
+        "PlayerObject::removePendingCheckpoint": "_ZN12PlayerObject23removePendingCheckpointEv",
+        "PlayerObject::resetObject": "_ZN12PlayerObject11resetObjectEv",
+        "PlayerObject::resetPlayerIcon": "_ZN12PlayerObject15resetPlayerIconEv",
+        "PlayerObject::resetStreak": "_ZN12PlayerObject11resetStreakEv",
+        "PlayerObject::runBallRotation": "_ZN12PlayerObject15runBallRotationEv",
+        "PlayerObject::runNormalRotation": "_ZN12PlayerObject17runNormalRotationEv",
+        "PlayerObject::runRotateAction": "_ZN12PlayerObject15runRotateActionEv",
+        "PlayerObject::saveToCheckpoint": "_ZN12PlayerObject16saveToCheckpointEP16CheckpointObject",
+        "PlayerObject::setColor": "_ZN12PlayerObject8setColorERKN7cocos2d10_ccColor3BE",
+        "PlayerObject::setFlipX": "_ZN12PlayerObject8setFlipXEb",
+        "PlayerObject::setFlipY": "_ZN12PlayerObject8setFlipYEb",
+        "PlayerObject::setOpacity": "_ZN12PlayerObject10setOpacityEh",
+        "PlayerObject::setPosition": "_ZN12PlayerObject11setPositionERKN7cocos2d7CCPointE",
+        "PlayerObject::setRotation": "_ZN12PlayerObject11setRotationEf",
+        "PlayerObject::setScale": "_ZN12PlayerObject8setScaleEf",
+        "PlayerObject::setScaleX": "_ZN12PlayerObject9setScaleXEf",
+        "PlayerObject::setScaleY": "_ZN12PlayerObject9setScaleYEf",
+        "PlayerObject::setSecondColor": "_ZN12PlayerObject14setSecondColorERKN7cocos2d10_ccColor3BE",
+        "PlayerObject::stopBurstEffect": "_ZN12PlayerObject15stopBurstEffectEv",
+        "PlayerObject::stopRotation": "_ZN12PlayerObject12stopRotationEv",
+        "PlayerObject::toggleBirdMode": "_ZN12PlayerObject14toggleBirdModeEb",
+        "PlayerObject::toggleFlyMode": "_ZN12PlayerObject13toggleFlyModeEb",
+        "PlayerObject::toggleGhostEffect": "_ZN12PlayerObject17toggleGhostEffectE9GhostType",
+        "PlayerObject::togglePlayerScale": "_ZN12PlayerObject17togglePlayerScaleEb",
+        "PlayerObject::toggleRollMode": "_ZN12PlayerObject14toggleRollModeEb",
+        "PlayerObject::touchedObject": "_ZN12PlayerObject13touchedObjectEP10GameObject",
+        "PlayerObject::update": "_ZN12PlayerObject6updateEf",
+        "PlayerObject::updateGlowColor": "_ZN12PlayerObject15updateGlowColorEv",
+        "PlayerObject::updateJump": "_ZN12PlayerObject10updateJumpEf",
+        "PlayerObject::updatePlayerBirdFrame": "_ZN12PlayerObject21updatePlayerBirdFrameEi",
+        "PlayerObject::updatePlayerFrame": "_ZN12PlayerObject17updatePlayerFrameEi",
+        "PlayerObject::updatePlayerGlow": "_ZN12PlayerObject16updatePlayerGlowEv",
+        "PlayerObject::updatePlayerRollFrame": "_ZN12PlayerObject21updatePlayerRollFrameEi",
+        "PlayerObject::updatePlayerShipFrame": "_ZN12PlayerObject21updatePlayerShipFrameEi",
+        "PlayerObject::updateShipRotation": "_ZN12PlayerObject18updateShipRotationEf",
+        "PlayerObject::updateTimeMod": "_ZN12PlayerObject13updateTimeModEf"
+      }
+    },
+    {
+      "name": "main/GD/PlayLayer",
+      "target_path": "proj.android/obj/target/GD/PlayLayer.o",
+      "base_path": "proj.android/obj/local/x86/objs/cocos2dcpp_shared/__/__/Classes/PlayLayer.o",
+      "metadata": {},
+      "symbol_mappings": {
+        "PlayLayer::addToSection": "_ZN9PlayLayer12addToSectionEP10GameObject",
+        "PlayLayer::animateInFlyGround": "_ZN9PlayLayer18animateInFlyGroundEb",
+        "PlayLayer::animateOutFlyGround": "_ZN9PlayLayer19animateOutFlyGroundEb",
+        "PlayLayer::animateOutRollGround": "_ZN9PlayLayer20animateOutRollGroundEb",
+        "PlayLayer::checkCollisions": "_ZN9PlayLayer15checkCollisionsEf",
+        "PlayLayer::destroyPlayer": "_ZN9PlayLayer13destroyPlayerEv",
+        "PlayLayer::exitAirMode": "_ZN9PlayLayer11exitAirModeEv",
+        "PlayLayer::exitBirdMode": "_ZN9PlayLayer12exitBirdModeEv",
+        "PlayLayer::exitFlyMode": "_ZN9PlayLayer11exitFlyModeEv",
+        "PlayLayer::fullReset": "_ZN9PlayLayer9fullResetEv",
+        "PlayLayer::incrementJumps": "_ZN9PlayLayer14incrementJumpsEv",
+        "PlayLayer::init": "_ZN9PlayLayer4initEP11GJGameLevel",
+        "PlayLayer::onQuit": "_ZN9PlayLayer6onQuitEv",
+        "PlayLayer::pauseGame": "_ZN9PlayLayer9pauseGameEv",
+        "PlayLayer::resetLevel": "_ZN9PlayLayer10resetLevelEv",
+        "PlayLayer::resume": "_ZN9PlayLayer6resumeEv",
+        "PlayLayer::showHint": "_ZN9PlayLayer8showHintEv",
+        "PlayLayer::showNewBest": "_ZN9PlayLayer11showNewBestEv",
+        "PlayLayer::switchToFlyMode": "_ZN9PlayLayer15switchToFlyModeEP10GameObjectbb",
+        "PlayLayer::toggleGlitter": "_ZN9PlayLayer13toggleGlitterEb",
+        "PlayLayer::update": "_ZN9PlayLayer6updateEf",
+        "PlayLayer::updateAttempts": "_ZN9PlayLayer14updateAttemptsEv",
+        "PlayLayer::updateCamera": "_ZN9PlayLayer12updateCameraEf",
+        "PlayLayer::updateLevelColors": "_ZN9PlayLayer17updateLevelColorsEv",
+        "PlayLayer::updateProgressbar": "_ZN9PlayLayer17updateProgressbarEv"
+      }
+    },
+    {
+      "name": "main/GD/PauseLayer",
+      "target_path": "proj.android/obj/target/GD/PauseLayer.o",
+      "base_path": "proj.android/obj/local/x86/objs/cocos2dcpp_shared/__/__/Classes/PauseLayer.o",
+      "metadata": {},
+      "symbol_mappings": {
+        "PauseLayer::createToggleButton": "_ZN10PauseLayer18createToggleButtonESsMN7cocos2d8CCObjectEFvPS1_EbPNS0_6CCMenuENS0_7CCPointE",
+        "PauseLayer::customSetup": "_ZN10PauseLayer11customSetupEv",
+        "PauseLayer::setupProgressBars": "_ZN10PauseLayer17setupProgressBarsEv"
+      }
+    },
+    {
+      "name": "main/GD/SavedLevelsLayer",
+      "target_path": "proj.android/obj/target/GD/SavedLevelsLayer.o",
+      "base_path": "proj.android/obj/local/x86/objs/cocos2dcpp_shared/__/__/Classes/SavedLevelsLayer.o",
+      "metadata": {},
+      "symbol_mappings": {
+        "SavedLevelsLayer::init": "_ZN16SavedLevelsLayer4initEv",
+        "SavedLevelsLayer::setupLevelBrowser": "_ZN16SavedLevelsLayer17setupLevelBrowserEv"
+      }
+    },
+    {
+      "name": "main/GD/SongsLayer",
+      "target_path": "proj.android/obj/target/GD/SongsLayer.o",
+      "base_path": "proj.android/obj/local/x86/objs/cocos2dcpp_shared/__/__/Classes/SongsLayer.o",
+      "metadata": {},
+      "symbol_mappings": {
+        "SongsLayer::customSetup": "_ZN10SongsLayer11customSetupEv"
+      }
+    }
+  ]
+}

@@ -205,7 +205,7 @@ void BoomScrollLayer::instantMoveToPage(int page)
 void BoomScrollLayer::moveToPageEnded()
 {
 	if (m_animatingToPage != m_currentScreen && m_delegate)
-		m_delegate->scrollLayerScrollingStarted(this);
+		m_delegate->scrollLayerScrolledToPage(this, m_currentScreen);
 
 	m_internalLayer->stopActionByTag(2);
 	int pageNum = pageNumberForPosition(m_internalLayer->getPosition());
@@ -325,4 +325,37 @@ void BoomScrollLayer::addPage(CCLayer* aPage, int pageNumber)
 
 	updatePages();
 	moveToPage(m_currentScreen);
+}
+
+void BoomScrollLayer::removePage(CCLayer* page)
+{
+	m_actualPages->removeObject(page, true);
+	this->removeChild(page, true);
+	updatePages();
+
+	m_animatingToPage = m_currentScreen;
+	int pageCount = m_actualPages->count();
+	if (pageCount - 1 < m_currentScreen)
+		pageCount = m_actualPages->count() - 1;
+	else
+		pageCount = m_currentScreen;
+
+	m_currentScreen = pageCount;
+	moveToPage(pageCount);
+}
+
+void BoomScrollLayer::removePageWithNumber(int pageNum)
+{
+	if ((-1 < pageNum) && (pageNum < m_actualPages->count()))
+		removePage((CCLayer*)m_actualPages->objectAtIndex(pageNum));
+}
+
+void BoomScrollLayer::togglePageIndicators(bool toggle)
+{
+	if (m_dotsArray) {
+		for (int i = 0; i < m_dotsArray->count(); i += 1) {
+			CCSprite* dotSprite = (CCSprite*)m_dotsArray->objectAtIndex(i);
+			dotSprite->setVisible(toggle);
+		}
+	}
 }

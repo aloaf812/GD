@@ -207,10 +207,9 @@ void GJGarageLayer::updatePlayerColors()
 
 void GJGarageLayer::onBack(CCObject* sender)
 {
-    CCDirector* pDirector = CCDirector::sharedDirector();
-    CCScene* scene = MenuLayer::scene();
-    CCTransitionFade* fade = CCTransitionFade::create(0.5f, scene);
-    pDirector->replaceScene(fade);
+	this->setKeypadEnabled(false);
+	CCTransitionFade* fade = CCTransitionFade::create(0.5f, MenuLayer::scene());
+	CCDirector::sharedDirector()->replaceScene(fade);
 }
 
 void GJGarageLayer::onSelectTab(CCObject* sender)
@@ -246,5 +245,36 @@ void GJGarageLayer::onSpecialIcon(CCObject* sender)
 
 void GJGarageLayer::selectPage(IconType type)
 {
+	// todo: add everything else before this
+	unk_0x140->toggle(type == IconType::Ship);
+	unk_0x144->toggle(type == IconType::Ball);
+	unk_0x148->toggle(type == IconType::UFO);
+	unk_0x14c->toggle(type == IconType::Special);
 
+	unk_0x13c->setEnabled(type != IconType::Cube);
+	unk_0x140->setEnabled(type != IconType::Ship);
+	unk_0x144->setEnabled(type != IconType::Ball);
+	unk_0x148->setEnabled(type != IconType::UFO);
+	unk_0x14c->setEnabled(type != IconType::Special);
+}
+
+void GJGarageLayer::updateRate()
+{
+
+}
+
+void GJGarageLayer::playRainbowEffect()
+{
+
+}
+
+void GJGarageLayer::playShadowEffect()
+{
+	// implement CCCircleWave
+	/*CCCircleWave* effect = CCCircleWave::create(20.0f, 60.0f, 0.3f, false);
+	effect->setBlendAdditive(false);
+	effect->setColor(false);
+	effect->setOpacityMod(0.5f);
+	effect->setPosition(m_playerObject->getPosition());
+	this->addChild(effect, -1);*/
 }

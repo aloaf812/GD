@@ -53,21 +53,24 @@ void MenuLayer::onPlay(CCObject* sender)
 {
     this->willClose();
 	GameManager::sharedState()->setLastScene(LastGameScene::unk8);
-	CCDirector::sharedDirector()->replaceScene(CCTransitionFade::create(0.5f, LevelSelectLayer::scene(0)));
+	CCTransitionFade* fade = CCTransitionFade::create(0.5f, LevelSelectLayer::scene(0));
+	CCDirector::sharedDirector()->replaceScene(fade);
 }
 
 void MenuLayer::onGarage(CCObject* sender)
 {
     this->willClose();
 	GameManager::sharedState()->setClickedGarage(true);
-	CCDirector::sharedDirector()->replaceScene(CCTransitionFade::create(0.5f, GJGarageLayer::scene()));
+	CCTransitionFade* fade = CCTransitionFade::create(0.5f, GJGarageLayer::scene());
+	CCDirector::sharedDirector()->replaceScene(fade);
 }
 
 void MenuLayer::onCreator(CCObject* sender)
 {
     this->willClose();
 	GameManager::sharedState()->setClickedEditor(true);
-	CCDirector::sharedDirector()->replaceScene(CCTransitionFade::create(0.5f, CreatorLayer::scene()));
+	CCTransitionFade* fade = CCTransitionFade::create(0.5f, CreatorLayer::scene());
+	CCDirector::sharedDirector()->replaceScene(fade);
 }
 
 void MenuLayer::onAchievements(CCObject* sender)

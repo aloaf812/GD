@@ -30,8 +30,14 @@ public:
 	int pageNumberForPosition(cocos2d::CCPoint pos);
 	int getRelativePageForNum(int page);
 	void selectPage(unsigned int pageNumber);
+
 	void addPage(cocos2d::CCLayer* aPage);
 	void addPage(cocos2d::CCLayer* aPage, int pageNumber);
+
+	void removePage(cocos2d::CCLayer* page);
+	void removePageWithNumber(int pageNum);
+
+	void togglePageIndicators(bool toggle);
 
 	cocos2d::CCLayer* getPage(int page);
 
