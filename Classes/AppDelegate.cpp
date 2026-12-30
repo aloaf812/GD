@@ -143,13 +143,8 @@ void AppDelegate::applicationWillEnterForeground() {
 void AppDelegate::pauseGame(){
 	CCScene* runScene = CCDirector::sharedDirector()->getRunningScene();
 	if (runScene && runScene->getObjType() == CCObjectType::PlayLayer) {
-		if (PLAY_LAYER) {
-			if (!PLAY_LAYER->getShowingEndLayer()) {
-				if (!get()->getPaused()) {
-					PLAY_LAYER->pauseGame();
-				}
-			}
-		}
+		if (PLAY_LAYER && !PLAY_LAYER->getShowingEndLayer() && !get()->getPaused())
+			PLAY_LAYER->pauseGame();
 	}
 }
 

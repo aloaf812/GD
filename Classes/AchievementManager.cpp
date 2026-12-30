@@ -28,9 +28,15 @@ bool AchievementManager::init()
 {
 	m_reportedAchievements = CCDictionary::create();
 	m_reportedAchievements->retain();
-	m_allAchievements = CCContentManager::sharedManager()->addDict("AchievementsDesc.plist", true);
+	m_allAchievements = CCContentManager::sharedManager()->addDict("AchievementsDesc.plist", false);
 	m_allAchievements->retain();
 	return true;
+}
+
+
+void AchievementManager::setup()
+{
+	// empty btw
 }
 
 void AchievementManager::notifyAchievementWithID(char const* achID)

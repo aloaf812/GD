@@ -6,7 +6,7 @@ class AchievementBar : public cocos2d::CCNodeRGBA {
 public:
 	AchievementBar();
 	static AchievementBar* create(char const* title, char const* description, char const* icon);
-	virtual bool init(char const* title, char const* description, char const* icon);
+	bool init(char const* title, char const* description, char const* icon);
 	void show();
 
 

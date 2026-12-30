@@ -21,6 +21,36 @@
       }
     },
     {
+      "name": "main/GD/AchievementBar",
+      "target_path": "proj.android/obj/target/GD/AchievementBar.o",
+      "base_path": "proj.android/obj/local/x86/objs/cocos2dcpp_shared/__/__/Classes/AchievementBar.o",
+      "metadata": {}
+    },
+    {
+      "name": "main/GD/AchievementCell",
+      "target_path": "proj.android/obj/target/GD/AchievementCell.o",
+      "base_path": "proj.android/obj/local/x86/objs/cocos2dcpp_shared/__/__/Classes/AchievementCell.o",
+      "metadata": {}
+    },
+    {
+      "name": "main/GD/AchievementManager",
+      "target_path": "proj.android/obj/target/GD/AchievementManager.o",
+      "base_path": "proj.android/obj/local/x86/objs/cocos2dcpp_shared/__/__/Classes/AchievementManager.o",
+      "metadata": {}
+    },
+    {
+      "name": "main/GD/AchievementNotifier",
+      "target_path": "proj.android/obj/target/GD/AchievementNotifier.o",
+      "base_path": "proj.android/obj/local/x86/objs/cocos2dcpp_shared/__/__/Classes/AchievementNotifier.o",
+      "metadata": {}
+    },
+    {
+      "name": "main/GD/AchievementsLayer",
+      "target_path": "proj.android/obj/target/GD/AchievementsLayer.o",
+      "base_path": "proj.android/obj/local/x86/objs/cocos2dcpp_shared/__/__/Classes/AchievementsLayer.o",
+      "metadata": {}
+    },
+    {
       "name": "main/GD/AppDelegate",
       "target_path": "proj.android/obj/target/GD/AppDelegate.o",
       "base_path": "proj.android/obj/local/x86/objs/cocos2dcpp_shared/__/__/Classes/AppDelegate.o",

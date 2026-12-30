@@ -18,6 +18,8 @@ public:
 	void onSavedLevels(cocos2d::CCObject* sender);
 	void onLeaderboards(cocos2d::CCObject* sender);
 	void onFeaturedLevels(cocos2d::CCObject* sender);
+
+	void keyBackClicked();
 };
 
 #endif /* defined(__GeometryDash__CreatorLayer__) */

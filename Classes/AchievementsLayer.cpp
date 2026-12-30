@@ -19,5 +19,14 @@ AchievementsLayer* AchievementsLayer::create()
 
 void AchievementsLayer::customSetup()
 {
+	CCSize winSize = CCDirector::sharedDirector()->getWinSize();
 
+	CCMenu* menu = CCMenu::create();
+	CCSprite* sprite = CCSprite::createWithSpriteFrameName("GJ_arrow_01_001.png");
+	unk_0x1b0 = CCMenuItemSpriteExtra::create(sprite, nullptr, this, menu_selector(AchievementsLayer::onPrevPage));
+}
+
+void AchievementsLayer::onPrevPage(CCObject* sender)
+{
+	// loadPage(unk_0x1a8 - 1);
 }

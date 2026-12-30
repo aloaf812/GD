@@ -10,6 +10,8 @@ public:
 	static AchievementsLayer* create();
 	void customSetup();
 
+	void onPrevPage(CCObject* sender);
+
 	int unk_0x1a8; // 0x1a8
 	CCMenuItemSpriteExtra* unk_0x1ac; // 0x1ac
 	CCMenuItemSpriteExtra* unk_0x1b0; // 0x1b0

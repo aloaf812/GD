@@ -46,6 +46,7 @@ public:
 	void hideLoadingCircle();
 	void setIdleTimerDisabled(bool);
 
+	int unk_0x4; // 0x4
 	CC_SYNTHESIZE(bool, m_paused, Paused); // 0x8
 	CC_SYNTHESIZE(cocos2d::CCNode*, m_scenePointer, ScenePointer); // 0xc
 	CC_SYNTHESIZE_READONLY(bool, m_loadingFinished, LoadingFinished); // 0x10

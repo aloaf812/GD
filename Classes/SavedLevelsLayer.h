@@ -5,10 +5,12 @@
 
 class SavedLevelsLayer : public cocos2d::CCLayer {
 public:
-	CREATE_FUNC(SavedLevelsLayer);
+	static cocos2d::CCScene* scene();
+	static SavedLevelsLayer* create();
 	bool init();
 	void onBack(cocos2d::CCObject* sender);
 	void setupLevelBrowser();
+	void keyBackClicked();
 };
 
 #endif

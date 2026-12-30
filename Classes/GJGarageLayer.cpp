@@ -278,3 +278,8 @@ void GJGarageLayer::playShadowEffect()
 	effect->setPosition(m_playerObject->getPosition());
 	this->addChild(effect, -1);*/
 }
+
+void GJGarageLayer::keyBackClicked()
+{
+	onBack(nullptr);
+}

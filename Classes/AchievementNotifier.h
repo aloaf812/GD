@@ -6,16 +6,17 @@
 
 class AchievementNotifier : public cocos2d::CCNode {
 public:
-	AchievementNotifier();
+	inline AchievementNotifier();
 	static AchievementNotifier* sharedState();
 	virtual bool init();
 	void notifyAchievement(char const* title, char const* description, char const* icon);
 	void showNextAchievement();
 	void achievementDisplayFinished();
 	void willSwitchToScene(cocos2d::CCScene* scene);
-protected:
-	cocos2d::CCArray* m_achArray;
-	AchievementBar* m_currentAch;
+
+	cocos2d::CCScene* unk_0xe8; // 0xe8
+	cocos2d::CCArray* m_achArray; // 0xec
+	AchievementBar* m_currentAch; // 0xf0
 };
 
 #endif

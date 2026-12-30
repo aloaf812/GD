@@ -6,8 +6,8 @@ USING_NS_CC;
 USING_NS_CC_EXT;
 
 ButtonSprite::ButtonSprite() {
-	m_buttonType = 0;
 	m_width = 0.0f;
+	m_buttonType = 0;
 	m_height = 0.0f;
 	m_customScale = 0.0f;
 	m_absoluteHeight = 0.0f;
@@ -105,7 +105,7 @@ bool ButtonSprite::init(cocos2d::CCSprite* sprite, int width, int height, float 
 	return true;
 }
 
-ButtonSprite* ButtonSprite::create(cocos2d::CCSprite* sprite, int width, int height, float scale, float customScale, bool absoluteWidth, const char* bgImage, const char* font) {
+ButtonSprite* ButtonSprite::create(cocos2d::CCSprite* sprite, int width, int height, float scale, float customScale, bool absoluteWidth, const char* bgImage) {
 	ButtonSprite* pRet = new ButtonSprite();
 	if (pRet && pRet->init(sprite, width, height, scale, customScale, absoluteWidth, bgImage)) {
 		pRet->autorelease();
@@ -116,11 +116,21 @@ ButtonSprite* ButtonSprite::create(cocos2d::CCSprite* sprite, int width, int hei
 }
 
 ButtonSprite* ButtonSprite::create(cocos2d::CCSprite* sprite, int width, int height, const char* text, float scale, float customScale, bool absoluteWidth) {
-	return ButtonSprite::create(sprite, width, height, scale, customScale, absoluteWidth, "GJ_button_01.png", text);
+	return ButtonSprite::create(sprite, width, height, scale, customScale, absoluteWidth, "GJ_button_01.png");
+}
+
+ButtonSprite* ButtonSprite::create(cocos2d::CCSprite* sprite, int width, int height, float scale, float customScale, bool absoluteWidth)
+{
+	return create(sprite, width, height, scale, customScale, absoluteWidth, "GJ_button_01.png");
 }
 
 ButtonSprite* ButtonSprite::create(cocos2d::CCSprite* sprite, bool absoluteWidth) {
-	return ButtonSprite::create(sprite, 0, 0, 0.0f, 1.0f, absoluteWidth, "GJ_button_01.png", nullptr);
+	return ButtonSprite::create(sprite, 0, 0, 0.0f, 1.0f, absoluteWidth, "GJ_button_01.png");
+}
+
+ButtonSprite* ButtonSprite::create(CCSprite* sprite)
+{
+	return create(sprite, 0, 0, 0.0f, 1.0f, false);
 }
 
 void ButtonSprite::setString(const char* text) {

@@ -32,6 +32,8 @@ public:
 	void playRainbowEffect();
 	void playShadowEffect();
 
+	void keyBackClicked();
+
 	SimplePlayer* m_playerObject; // 0x118
 
 	cocos2d::CCSprite* unk_0x120; // 0x120

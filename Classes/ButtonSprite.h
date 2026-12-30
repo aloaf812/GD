@@ -7,11 +7,14 @@
 
 class ButtonSprite : public cocos2d::CCSprite {
 public:
-	ButtonSprite();
+	inline ButtonSprite();
 
-	static ButtonSprite* create(cocos2d::CCSprite* sprite, int width, int height, float scale, float customScale, bool absoluteWidth, const char* bgImage, const char* font);
+	static ButtonSprite* create(cocos2d::CCSprite* sprite, int width, int height, float scale, float customScale, bool absoluteWidth, const char* bgImage);
 	static ButtonSprite* create(cocos2d::CCSprite* sprite, int width, int height, const char* text, float scale, float customScale, bool absoluteWidth);
+	static ButtonSprite* create(cocos2d::CCSprite* sprite, int width, int height, float scale, float customScale, bool absoluteWidth);
 	static ButtonSprite* create(cocos2d::CCSprite* sprite, bool absoluteWidth);
+	static ButtonSprite* create(cocos2d::CCSprite* sprite);
+
 	static ButtonSprite* create(const char* caption, int width, int height, float scale, bool absoluteWidth, const char* font, const char* bgImage, float absoluteHeight);
 	static ButtonSprite* create(const char* caption, int width, int height, float scale, bool absoluteWidth, const char* font, const char* bgImage);
 	static ButtonSprite* create(const char* caption, int width, int height, float scale, bool absoluteWidth);

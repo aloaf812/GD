@@ -5,9 +5,10 @@
 
 class AchievementManager : public cocos2d::CCNode {
 public:
-	AchievementManager();
+	inline AchievementManager();
     static AchievementManager* sharedState();
-	virtual bool init();
+	bool init();
+	void setup();
 	void notifyAchievementWithID(char const* achID);
 	void reportAchievementWithID(char const* achID, int percentage, bool param_3);
 	bool isAchievementEarned(char const* achID);
@@ -15,6 +16,7 @@ public:
 	int percentForAchievement(char const* achID);
 
 	cocos2d::CCDictionary* m_allAchievements; // 0xe8
+	// unk_0xec // 0xec
 	CC_SYNTHESIZE(cocos2d::CCDictionary*, m_reportedAchievements, ReportedAchievements); // 0xf0
 	bool m_dontNotifyAch; // 0xf4
 };

@@ -1,6 +1,33 @@
 #include "SavedLevelsLayer.h"
 #include "GameManager.h"
+#include "CreatorLayer.h"
+#include "AppDelegate.h"
 USING_NS_CC;
+
+SavedLevelsLayer* SavedLevelsLayer::create()
+{
+	SavedLevelsLayer* ret = new SavedLevelsLayer();
+	if (ret) {
+		if (ret->init()) {
+			ret->autorelease();
+			return ret;
+		}
+
+		delete ret;
+	}
+
+	return NULL;
+}
+
+CCScene* SavedLevelsLayer::scene()
+{
+	CCScene* scene = CCScene::create();
+	AppDelegate* pApp = AppDelegate::get();
+	pApp->setScenePointer(scene);
+	SavedLevelsLayer* layer = SavedLevelsLayer::create();
+	scene->addChild(layer);
+	return scene;
+}
 
 bool SavedLevelsLayer::init()
 {
@@ -20,7 +47,7 @@ bool SavedLevelsLayer::init()
 	bgSprite->setScaleX((winSize.width + 10.0f) / bgSprite->getTextureRect().size.width);
 	bgSprite->setScaleY((winSize.height + 10.0f) / bgSprite->getTextureRect().size.height);
 	bgSprite->setPosition(ccp(-5, -5));
-	bgSprite->setColor(ccc3(0, 125, 255));
+	bgSprite->setColor(ccc3(0, 102, 255));
 
 	CCSprite* cornerArtL = CCSprite::createWithSpriteFrameName("GJ_sideArt_001.png");
 	cornerArtL->setAnchorPoint(ccp(0, 0));
@@ -47,10 +74,17 @@ bool SavedLevelsLayer::init()
 
 void SavedLevelsLayer::onBack(cocos2d::CCObject* sender)
 {
-
+	this->setKeypadEnabled(false);
+	CCTransitionFade* fade = CCTransitionFade::create(0.5f, CreatorLayer::scene());
+	CCDirector::sharedDirector()->replaceScene(fade);
 }
 
 void SavedLevelsLayer::setupLevelBrowser()
 {
+	CCSize winSize = CCDirector::sharedDirector()->getWinSize();
+}
 
+void SavedLevelsLayer::keyBackClicked()
+{
+	onBack(nullptr);
 }

@@ -16,6 +16,7 @@ public:
     void onInfo(CCObject* sender);
     void onPrev(CCObject* sender);
     void onNext(CCObject* sender);
+	void keyBackClicked();
 	virtual void scrollLayerMoved(cocos2d::CCPoint pos);
 
 	BoomScrollLayerDelegate* m_bslDelegate; // 0x10c

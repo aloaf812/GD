@@ -2,9 +2,13 @@
 #include "GameSoundManager.h"
 USING_NS_CC;
 
+static int g_achCount = 0;
+
 AchievementNotifier::AchievementNotifier()
 {
-
+	unk_0xe8 = nullptr;
+	m_achArray = nullptr;
+	m_currentAch = nullptr;
 }
 
 AchievementNotifier* AchievementNotifier::sharedState()
@@ -30,38 +34,51 @@ void AchievementNotifier::notifyAchievement(char const* title, char const* descr
 {
 	AchievementBar* bar = AchievementBar::create(title, description, icon);
 	m_achArray->addObject(bar);
-	//if (m_currentAch == NULL) {
-	showNextAchievement(); 
-		//return;
-	//}
-	return;
+
+	if (!m_currentAch)
+		showNextAchievement();
 }
 
 void AchievementNotifier::showNextAchievement()
 {
-	if (!m_achArray->count()) {
+	int achCount = m_achArray->count();
+	if (achCount == 0) {
+		g_achCount = achCount;
 		return;
 	}
-	GameSoundManager::sharedManager()->playEffect("achievement_01.ogg", 1.0f, 0.0f, 1.0f);
-	// what??: DAT_004c6600 = (GameSoundManager *)((int)DAT_004c6600 + 1);
+
+	GameSoundManager::sharedManager()->playEffect("achievement_01.ogg", (g_achCount * 0.05f) + 1.0f, 0.0f, 1.0f);
+	++g_achCount;
 	m_currentAch = (AchievementBar*)m_achArray->objectAtIndex(0);
+	m_currentAch->retain();
+	m_achArray->removeObjectAtIndex(0, true);
+
+	if (unk_0xe8)
+		m_currentAch->setTargetScene(nullptr);
+
 	m_currentAch->show();
-	return;
 }
 
 void AchievementNotifier::achievementDisplayFinished()
 {
-	CCNode::removeMeAndCleanup();
+	m_currentAch->removeMeAndCleanup();
 
-	if (m_currentAch != nullptr) {
+	if (m_currentAch) {
 		m_currentAch->release();
 	}
 
 	m_currentAch = nullptr;
-	this->showNextAchievement();
+	showNextAchievement();
 }
 
 void AchievementNotifier::willSwitchToScene(cocos2d::CCScene* scene)
 {
+	unk_0xe8 = scene;
 
+	if (unk_0xe8 && m_currentAch->getParent() != scene) {
+		m_currentAch->retain();
+		m_currentAch->removeFromParentAndCleanup(false);
+		scene->addChild(m_currentAch, 105);
+		m_currentAch->release();
+	}
 }

@@ -250,6 +250,11 @@ void LevelSelectLayer::onNext(CCObject* sender)
     m_scrollLayer->moveToPage(currentPage + 1);
 }
 
+void LevelSelectLayer::keyBackClicked()
+{
+	onBack(nullptr);
+}
+
 void LevelSelectLayer::scrollLayerMoved(CCPoint pos)
 {
 	// todo
